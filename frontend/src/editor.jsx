@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import DNAVisualizer from '../components/DNAVisualizer'
+import { apiFetch } from '../api';
 
 export default function Editor() {
   const [sequence, setSequence] = useState('ATGCGTACCGTTAGGCT')

@@ -1,24 +1,34 @@
-import React, { useState } from 'react'
-import axios from 'axios'
+import { useState } from 'react';
+import { apiFetch } from '../api';
+import { useNavigate } from 'react-router-dom';
 
 export default function Login() {
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const nav = useNavigate();
 
-  const login = async () => {
-    const res = await axios.post('http://localhost:5000/api/auth/login', {
-      email, password
-    })
-    localStorage.setItem('token', res.data.token)
-    alert('Login successful')
-  }
+  const submit = async (e) => {
+    e.preventDefault();
+    try {
+      const data = await apiFetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      });
+      if (data.token) localStorage.setItem('token', data.token);
+      nav('/');
+    } catch (err) {
+      console.error('Login error', err);
+      alert('Login failed');
+    }
+  };
 
   return (
-    <div className="max-w-md mx-auto mt-10 p-4 bg-white shadow">
-      <h1 className="text-xl font-bold mb-4">Login</h1>
-      <input className="border p-2 w-full mb-2" placeholder="Email" value={email} onChange={e => setEmail(e.target.value)} />
-      <input className="border p-2 w-full mb-4" type="password" placeholder="Password" value={password} onChange={e => setPassword(e.target.value)} />
-      <button onClick={login} className="bg-blue-600 text-white px-4 py-2 w-full">Login</button>
-    </div>
-  )
+    <form onSubmit={submit} className="p-6 max-w-md mx-auto">
+      <h1 className="text-xl font-bold mb-4">Log in</h1>
+      <input value={email} onChange={e => setEmail(e.target.value)} placeholder="Email" className="w-full mb-2 p-2 border" />
+      <input value={password} onChange={e => setPassword(e.target.value)} placeholder="Password" type="password" className="w-full mb-4 p-2 border" />
+      <button type="submit" className="btn">Sign in</button>
+    </form>
+  );
 }

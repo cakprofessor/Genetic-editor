@@ -7,6 +7,7 @@ from crispr.suggestor import crispr_bp
 from traitlink.mapper import trait_bp
 from users.routes import auth_bp
 from gene_library.seeder import seed_genes
+import os
 
 app = Flask(__name__)
 CORS(app)
@@ -25,8 +26,13 @@ app.register_blueprint(auth_bp, url_prefix='/api/auth')
 
 # Seed + Run Server
 with app.app_context():
+
+    
     db.create_all()
     seed_genes()
 
+# ...existing code...
+
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5000, debug=False)
+    port = int(os.environ.get('PORT', 10000))
+    app.run(host='0.0.0.0', port=port, debug=False)
