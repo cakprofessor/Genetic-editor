@@ -1,6 +1,6 @@
 import React from 'react';
 import { useState } from 'react';
-import { apiFetch } from '../api';
+import { apiFetch } from '../api.js';
 
 export default function Predictor() {
   const [rsids, setRsids] = useState('');
