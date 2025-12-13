@@ -8,30 +8,30 @@ import TraitLink from './traitlink';
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-gray-100">
-      <header className="bg-blue-600 text-white shadow">
-        <div className="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
-          <h1 className="text-2xl font-bold">Genetic AI Assistant</h1>
-          <nav className="space-x-6">
-            <Link to="/" className="hover:underline">Home</Link>
-            <Link to="/predict" className="hover:underline">Clinical Predictor</Link>
-            <Link to="/gene-library" className="hover:underline">Gene Library</Link>
-            <Link to="/crispr" className="hover:underline">CRISPR</Link>
-            <Link to="/traitlink" className="hover:underline">Trait Link</Link>
-            <Link to="/login" className="hover:underline">Login</Link>
+    <div style={{ minHeight: '100vh', backgroundColor: '#f0f0f0' }}>
+      <header style={{ backgroundColor: '#2563eb', color: 'white', boxShadow: '0 1px 3px rgba(0,0,0,0.1)' }}>
+        <div style={{ maxWidth: '64rem', margin: '0 auto', padding: '1rem 1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <h1 style={{ fontSize: '1.5rem', fontWeight: 'bold' }}>Genetic AI Assistant</h1>
+          <nav style={{ display: 'flex', gap: '1.5rem' }}>
+            <Link to="/" style={{ textDecoration: 'none', color: 'white' }}>Home</Link>
+            <Link to="/predict" style={{ textDecoration: 'none', color: 'white' }}>Clinical Predictor</Link>
+            <Link to="/gene-library" style={{ textDecoration: 'none', color: 'white' }}>Gene Library</Link>
+            <Link to="/crispr" style={{ textDecoration: 'none', color: 'white' }}>CRISPR</Link>
+            <Link to="/traitlink" style={{ textDecoration: 'none', color: 'white' }}>Trait Link</Link>
+            <Link to="/login" style={{ textDecoration: 'none', color: 'white' }}>Login</Link>
           </nav>
         </div>
       </header>
 
-      <main className="max-w-5xl mx-auto p-6">
+      <main style={{ maxWidth: '64rem', margin: '0 auto', padding: '1.5rem' }}>
         <Routes>
           <Route path="/" element={
-            <div className="text-center">
-              <h2 className="text-4xl font-bold mb-6 text-gray-800">Personal genomics, decoded.</h2>
-              <p className="max-w-xl mx-auto mb-8 text-gray-600">
+            <div style={{ textAlign: 'center' }}>
+              <h2 style={{ fontSize: '2.25rem', fontWeight: 'bold', marginBottom: '1.5rem', color: '#1f2937' }}>Personal genomics, decoded.</h2>
+              <p style={{ maxWidth: '28rem', margin: '0 auto 2rem', color: '#4b5563' }}>
                 Paste your variant list and get real‑time ClinVar‑based risk insights, backed by peer‑reviewed data.
               </p>
-              <Link to="/predict" className="bg-blue-600 text-white px-6 py-3 rounded hover:bg-blue-700">Try it now</Link>
+              <Link to="/predict" style={{ backgroundColor: '#2563eb', color: 'white', padding: '0.75rem 1.5rem', borderRadius: '0.25rem', textDecoration: 'none' }}>Try it now</Link>
             </div>
           } />
           <Route path="/predict" element={<Predictor />} />
