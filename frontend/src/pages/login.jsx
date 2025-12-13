@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { apiFetch } from '../api';
+import { useState } from 'react'
+import { apiFetch } from '../api.js';
 import { useNavigate } from 'react-router-dom';
 
 export default function Login() {

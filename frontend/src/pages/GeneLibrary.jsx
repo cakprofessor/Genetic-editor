@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react'
-import { apiFetch } from '../api';
+import { useState } from 'react'
+import { apiFetch } from '../api.js';
 // ... call:
 const genes = await apiFetch('/api/genes');
 

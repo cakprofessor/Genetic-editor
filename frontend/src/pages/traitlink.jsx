@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { apiFetch } from '../api';
+import { useState } from 'react'
+import { apiFetch } from '../api.js';
 
 export default function TraitLink() {
   const [trait, setTrait] = useState('');
